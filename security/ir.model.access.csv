@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_call_log_user,call.log.user,model_call_log,sales_team.group_sale_salesman,1,1,1,1
+access_call_log_manager,call.log.manager,model_call_log,sales_team.group_sale_manager,1,1,1,1
+access_call_log_system,call.log.system,model_call_log,base.group_system,1,1,1,1
+access_call_timer_wizard_user,call.timer.wizard.user,model_call_timer_wizard,sales_team.group_sale_salesman,1,1,1,1
+access_call_timer_wizard_manager,call.timer.wizard.manager,model_call_timer_wizard,sales_team.group_sale_manager,1,1,1,1
+access_call_timer_wizard_system,call.timer.wizard.system,model_call_timer_wizard,base.group_system,1,1,1,1

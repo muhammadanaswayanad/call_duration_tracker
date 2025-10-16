@@ -1,0 +1,180 @@
+/* Call Timer Styles */
+
+.call-timer-widget {
+    display: inline-block;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-weight: bold;
+    font-size: 18px;
+    color: #28a745;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 4px;
+}
+
+.call-timer-widget.ongoing {
+    background: #d4edda;
+    border-color: #c3e6cb;
+    animation: pulse 2s infinite;
+}
+
+.call-timer-widget.completed {
+    color: #6c757d;
+    background: #e9ecef;
+    border-color: #ced4da;
+}
+
+.call-timer-widget.cancelled {
+    color: #dc3545;
+    background: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+    }
+}
+
+.call-timer-large {
+    font-size: 48px;
+    text-align: center;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* Auto-updating timer display */
+#call_timer_display {
+    position: relative;
+}
+
+#call_timer_display input {
+    background: transparent !important;
+    border: none !important;
+    text-align: center !important;
+    font-size: 48px !important;
+    font-weight: bold !important;
+    color: #28a745 !important;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+#call_timer_display input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Pulsing effect for active timer */
+#call_timer_display {
+    animation: timer-pulse 2s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.call-controls {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.call-controls .btn {
+    margin: 0 5px;
+    min-width: 120px;
+}
+
+.call-status-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.call-status-indicator.ongoing {
+    background-color: #28a745;
+    animation: blink 1s infinite;
+}
+
+.call-status-indicator.completed {
+    background-color: #6c757d;
+}
+
+.call-status-indicator.cancelled {
+    background-color: #dc3545;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0.3;
+    }
+}
+
+/* Kanban call indicator */
+.o_kanban_record .fa-phone.fa-pulse {
+    animation: pulse-phone 1.5s infinite;
+}
+
+@keyframes pulse-phone {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Smart button styling */
+.oe_stat_button .fa-phone {
+    color: #007bff;
+}
+
+.oe_stat_button:hover .fa-phone {
+    color: #0056b3;
+}
+
+/* Call log tree view styling */
+.o_list_view .text-success {
+    color: #28a745 !important;
+}
+
+.o_list_view .text-warning {
+    color: #ffc107 !important;
+}
+
+.o_list_view .text-danger {
+    color: #dc3545 !important;
+}

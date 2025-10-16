@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Call Timer Wizard Form View -->
+        <record id="view_call_timer_wizard_form" model="ir.ui.view">
+            <field name="name">call.timer.wizard.form</field>
+            <field name="model">call.timer.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Call Timer">
+                    <div class="alert alert-info" role="alert" invisible="state != 'ongoing'">
+                        <strong>Call in Progress</strong><br/>
+                        The call timer is running. Click "End Call" when you finish the conversation.
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="state != 'completed'">
+                        <strong>Call Completed</strong><br/>
+                        The call has been successfully recorded.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'cancelled'">
+                        <strong>Call Cancelled</strong><br/>
+                        The call has been cancelled.
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="lead_name" string="Lead/Opportunity" readonly="1"/>
+                            <field name="phone" readonly="1"/>
+                            <field name="start_time" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="current_duration" readonly="1" invisible="state != 'ongoing'"/>
+                            <field name="state" invisible="1"/>
+                            <field name="call_log_id" invisible="1"/>
+                            <field name="lead_id" invisible="1"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Call Timer Display with Auto-refresh -->
+                    <div class="text-center" invisible="state != 'ongoing'">
+                        <div style="font-size: 48px; font-weight: bold; color: #28a745; margin: 20px 0; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;" id="call_timer_display">
+                            <field name="current_duration" readonly="1" nolabel="1"/>
+                        </div>
+                        <div style="font-size: 12px; color: #6c757d; margin-bottom: 10px;">
+                            Timer updates automatically every second
+                        </div>
+                        <button name="action_refresh_duration" string="Manual Refresh" type="object" class="btn-link btn-sm"/>
+                    </div>
+                    
+                    <group>
+                        <field name="notes" placeholder="Add notes about this call..."/>
+                    </group>
+                    
+                    <footer>
+                        <button name="action_end_call" string="End Call" type="object" 
+                                class="btn-primary" invisible="state != 'ongoing'"/>
+                        <button name="action_cancel_call" string="Cancel Call" type="object" 
+                                class="btn-secondary" invisible="state != 'ongoing'"/>
+                        <button string="Close" class="btn-secondary" special="cancel" 
+                                invisible="state == 'ongoing'"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Call Log Tree View -->
+        <record id="view_call_log_tree" model="ir.ui.view">
+            <field name="name">call.log.tree</field>
+            <field name="model">call.log</field>
+            <field name="arch" type="xml">
+                <tree string="Call Logs" decoration-info="state=='ongoing'" decoration-success="state=='completed'" decoration-muted="state=='cancelled'">
+                    <field name="start_time"/>
+                    <field name="lead_id"/>
+                    <field name="user_id"/>
+                    <field name="phone"/>
+                    <field name="call_type"/>
+                    <field name="duration_display" string="Duration"/>
+                    <field name="state"/>
+                    <field name="notes"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Call Log Form View -->
+        <record id="view_call_log_form" model="ir.ui.view">
+            <field name="name">call.log.form</field>
+            <field name="model">call.log</field>
+            <field name="arch" type="xml">
+                <form string="Call Log">
+                    <header>
+                        <button name="action_end_call" string="End Call" type="object" 
+                                class="btn-primary" invisible="state != 'ongoing'"/>
+                        <button name="action_cancel_call" string="Cancel Call" type="object" 
+                                class="btn-secondary" invisible="state != 'ongoing'"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="lead_id"/>
+                                <field name="user_id"/>
+                                <field name="phone"/>
+                                <field name="call_type"/>
+                            </group>
+                            <group>
+                                <field name="start_time"/>
+                                <field name="end_time" readonly="state == 'ongoing'"/>
+                                <field name="duration" widget="float_time" invisible="state == 'ongoing'"/>
+                                <field name="duration_display" invisible="state == 'ongoing'"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes" placeholder="Call notes..."/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Call Log Search View -->
+        <record id="view_call_log_search" model="ir.ui.view">
+            <field name="name">call.log.search</field>
+            <field name="model">call.log</field>
+            <field name="arch" type="xml">
+                <search string="Call Logs">
+                    <field name="lead_id"/>
+                    <field name="user_id"/>
+                    <field name="phone"/>
+                    <filter name="ongoing" string="Ongoing" domain="[('state', '=', 'ongoing')]"/>
+                    <filter name="completed" string="Completed" domain="[('state', '=', 'completed')]"/>
+                    <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter name="today" string="Today" domain="[('start_time', '>=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]" help="Today's calls"/>
+                    <filter name="this_week" string="This Week" domain="[('start_time', '>=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                    <filter name="this_month" string="This Month" domain="[('start_time', '>=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="group_lead" string="Lead/Opportunity" context="{'group_by': 'lead_id'}"/>
+                        <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_date" string="Date" context="{'group_by': 'start_time:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Call Log Action -->
+        <record id="action_call_log" model="ir.actions.act_window">
+            <field name="name">Call Logs</field>
+            <field name="res_model">call.log</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_call_log_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No call logs found!
+                </p>
+                <p>
+                    Start making calls from your leads to track call duration automatically.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Menu Item -->
+        <menuitem id="menu_call_logs" 
+                  name="Call Logs" 
+                  parent="crm.crm_menu_root" 
+                  action="action_call_log" 
+                  sequence="30"/>
+        
+    </data>
+</odoo>

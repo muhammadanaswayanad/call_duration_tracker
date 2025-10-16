@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Extend CRM Lead Form View -->
+        <record id="view_crm_lead_form_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.form.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                
+                <!-- Add call button in header -->
+                <xpath expr="//header" position="inside">
+                    <button name="action_start_call" string="Start Call" type="object" 
+                            class="btn-primary" icon="fa-phone" 
+                            invisible="has_ongoing_call == True"/>
+                    <button name="action_view_call_logs" string="Ongoing Call" type="object" 
+                            class="btn-warning" icon="fa-phone" 
+                            invisible="has_ongoing_call == False"/>
+                </xpath>
+                
+                <!-- Add smart button for call logs -->
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_view_call_logs" type="object" 
+                            class="oe_stat_button" icon="fa-phone">
+                        <field name="call_log_count" widget="statinfo" string="Calls"/>
+                    </button>
+                </xpath>
+                
+                <!-- Add call information in lead info -->
+                <xpath expr="//group[@name='lead_partner']" position="after">
+                    <group name="call_info" string="Call Information" invisible="call_log_count == 0">
+                        <field name="total_call_duration" widget="float_time"/>
+                        <field name="last_call_date"/>
+                        <field name="has_ongoing_call" invisible="1"/>
+                        <field name="ongoing_call_id" invisible="1"/>
+                    </group>
+                </xpath>
+                
+            </field>
+        </record>
+        
+        <!-- Extend CRM Lead Tree View -->
+        <record id="view_crm_lead_tree_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.tree.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='email_from']" position="after">
+                    <field name="call_log_count" string="Calls" optional="hide"/>
+                    <field name="total_call_duration" string="Call Time" widget="float_time" optional="hide"/>
+                    <field name="last_call_date" string="Last Call" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Extend CRM Opportunity Kanban View -->
+        <record id="view_crm_opportunity_kanban_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.kanban.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+            <field name="arch" type="xml">
+                <!-- Add fields to kanban view -->
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="call_log_count"/>
+                    <field name="has_ongoing_call"/>
+                </xpath>
+                
+                <!-- Add call indicators to kanban record -->
+                <xpath expr="//div[@class='o_kanban_record_bottom']" position="inside">
+                    <div class="oe_kanban_bottom_left">
+                        <span t-if="record.call_log_count.raw_value > 0" class="text-muted">
+                            <i class="fa fa-phone" title="Calls"/> 
+                            <t t-esc="record.call_log_count.value"/>
+                        </span>
+                        <span t-if="record.has_ongoing_call.raw_value" class="text-warning">
+                            <i class="fa fa-phone fa-pulse" title="Call in progress"/> Ongoing
+                        </span>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+        
+    </data>
+</odoo>
